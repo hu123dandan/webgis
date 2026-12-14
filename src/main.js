@@ -60,16 +60,20 @@ function updateSwipe() {
   const size = map.getSize()
   const nw = map.containerPointToLayerPoint([0, 0])
   const se = map.containerPointToLayerPoint(map.getSize())
-  const mapW = document.querySelector('#map').clientWidth
-  const x = nw.x + mapW * swipeRatio
+  const w = size.x
+  const x = nw.x + w * swipeRatio
+  swipe.el.style.left = nw.x + 'px'
+  swipe.el.style.top = nw.y + 'px'
+  swipe.el.style.width = w + 'px'
+  swipe.el.style.height = size.y + 'px'
   const left = layer1988.getContainer()
   const right = layer2020.getContainer()
   if (left) left.style.clip = `rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`
   if (right) right.style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${x}px)`
-  const px = mapW * swipeRatio
-  swipe.divider.style.left = px + 'px'
-  swipe.grip.style.left = px + 'px'
-  swipe.handle.style.left = px + 'px'
+  const px = w * swipeRatio + 'px'
+  swipe.divider.style.left = px
+  swipe.grip.style.left = px
+  swipe.handle.style.left = px
 }
 
 function enableSwipe() {
@@ -78,7 +82,12 @@ function enableSwipe() {
   el.innerHTML =
     '<div class="swipe-divider"></div><div class="swipe-grip"></div>' +
     '<div class="swipe-handle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 3 12l6.5 7V5Zm5 0v14L21 12l-6.5-7Z"/></svg></div>'
-  document.querySelector('.map-wrap').appendChild(el)
+  if (!map.getPane('swipePane')) {
+    const pane = map.createPane('swipePane')
+    pane.style.zIndex = 250
+    pane.style.pointerEvents = 'none'
+  }
+  map.getPane('swipePane').appendChild(el)
   swipe = {
     el,
     divider: el.querySelector('.swipe-divider'),

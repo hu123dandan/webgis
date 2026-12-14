@@ -376,7 +376,7 @@ body {
 .task h4 { margin: 0 0 4px; font-size: 11px; color: #8fc7e8; letter-spacing: 0.06em; font-weight: 600; }
 
 /* 卷帘 */
-.swipe-layer { position: absolute; inset: 0; z-index: 620; pointer-events: none; }
+.swipe-layer { position: absolute; left: 0; top: 0; pointer-events: none; }
 .swipe-divider {
   position: absolute; top: 0; bottom: 0; width: 2px;
   background: var(--accent); box-shadow: 0 0 10px rgba(0, 0, 0, 0.75);
