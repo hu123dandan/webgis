@@ -1,0 +1,19 @@
+{
+  "name": "webgis-changsha-urbanization",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "长沙城镇化遥感对比教学工具（1988 / 2020 Landsat）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}

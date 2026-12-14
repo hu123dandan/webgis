@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f14'/%3E%3Cpath d='M11 8v16M21 8v16' stroke='%233fb6a8' stroke-width='3'/%3E%3C/svg%3E" />
+    <meta name="description" content="长沙城镇化：1988 与 2020 年 Landsat 遥感影像对比教学工具" />
+    <title>长沙城镇化 · 遥感影像对比教学</title>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="brand">
+          <h1>长沙城镇化</h1>
+          <p class="brand-sub">1988 → 2020 遥感影像对比 · 高中地理</p>
+          <div class="period-tags">
+            <span class="tag tag-1988">1988-09-28 · Landsat 5 TM</span>
+            <span class="tag tag-2020">2020-10-22 · Landsat 8 OLI</span>
+          </div>
+        </header>
+
+        <section class="panel">
+          <h2>对比方式</h2>
+          <div class="seg" id="modeSwitch">
+            <button type="button" data-mode="swipe" class="active">卷帘</button>
+            <button type="button" data-mode="blink">闪烁</button>
+            <button type="button" data-mode="1988">只看 1988</button>
+            <button type="button" data-mode="2020">只看 2020</button>
+          </div>
+          <p class="hint" id="modeHint">拖动中缝，左 1988 · 右 2020。</p>
+          <div class="toggles">
+            <label class="row"><input type="checkbox" id="togglePoints" checked /> 显示五个教学点位</label>
+            <label class="row"><input type="checkbox" id="toggleLabels" checked /> 显示地名参考</label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>教学点位 <span class="hint">点击定位并展开四张卡片</span></h2>
+          <ol class="point-list" id="pointList"></ol>
+        </section>
+
+        <section class="panel ai-panel">
+          <h2>AI 助手 <span class="badge off" id="aiState">已关闭</span></h2>
+          <label class="row switch"><input type="checkbox" id="aiToggle" /> 启用预生成问答</label>
+          <p class="note">
+            默认关闭。开启后只读取本地预生成的「提问—回答」卡片，不联网、不调用在线模型；每条回答是
+            <strong>待确认</strong> 状态，需要教师点击「确认展示」后才呈现给学生。
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>课堂流程</h2>
+          <ol class="steps" id="steps">
+            <li data-step="see"><span class="dot">1</span><div><b>看变化</b><em>切换卷帘/闪烁，找出与 1988 相比最明显的改变</em></div></li>
+            <li data-step="evidence"><span class="dot">2</span><div><b>找证据</b><em>在点位弹窗中读取 NDVI 与低植被占比数据</em></div></li>
+            <li data-step="diff"><span class="dot">3</span><div><b>比差异</b><em>比较五个点位的扩张方向与强度差异</em></div></li>
+            <li data-step="ai"><span class="dot">4</span><div><b>问 AI</b><em>启用 AI 助手，挑选问题并确认答案可信后展示</em></div></li>
+            <li data-step="task"><span class="dot">5</span><div><b>做任务</b><em>完成弹窗中的课堂任务并口头论证</em></div></li>
+          </ol>
+          <button type="button" class="ghost" id="resetSteps">重置课堂进度</button>
+        </section>
+
+        <footer class="sidebar-footer">
+          <p>
+            影像：Microsoft Planetary Computer · Landsat Collection 2 Level-2（30 m），
+            1988-09-28 与 2020-10-22 真彩色合成 R-G-B，经 QA_PIXEL 云掩膜，2020 按 1988 做直方图匹配。
+          </p>
+          <p>研究区 112.85–113.15°E，28.05–28.35°N；本页所有瓦片与问答均在本地，断网可用。</p>
+        </footer>
+      </aside>
+
+      <main class="map-wrap">
+        <div id="map"></div>
+        <div class="map-overlay">
+          <div class="edge-label left" id="edgeLeft">1988</div>
+          <div class="edge-label right" id="edgeRight">2020</div>
+        </div>
+        <div class="map-status" id="mapStatus"></div>
+        <div class="coord" id="coord">—</div>
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="展开面板">面板</button>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
